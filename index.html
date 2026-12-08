@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Archipiélago Flotante — Motor Modular 60 FPS</title>
+  <link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+
+  <div class="hud-layer">
+    <div class="hud-top">
+      <div class="panel resources-bar">
+        <div class="res-item">
+          <span class="res-dot gold"></span>
+          <span id="hud-gold">1,250</span>
+        </div>
+        <div class="res-item">
+          <span class="res-dot gems"></span>
+          <span id="hud-gems">25</span>
+        </div>
+      </div>
+
+      <div class="panel perf-pill" id="hud-perf">
+        <span>FPS <strong id="perf-fps" class="perf-val">--</strong></span>
+        <span>DC <strong id="perf-dc" class="perf-val">--</strong></span>
+        <span>TRI <strong id="perf-tri" class="perf-val">--</strong></span>
+        <span>DPR <strong id="perf-dpr" class="perf-val">--</strong></span>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="panel tile-inspector">
+        <div class="inspector-title" id="tile-title">Isla Santuario</div>
+        <div class="inspector-meta" id="tile-meta">
+          Tocá una casilla de la grilla · Arrastrá para mover · Pellizcá o usá rueda para zoom
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <button class="hud-btn active" id="btn-grid" type="button">Grilla</button>
+        <button class="hud-btn" id="btn-isl-1" type="button">Isla 1</button>
+        <button class="hud-btn" id="btn-isl-2" type="button">Isla 2</button>
+        <button class="hud-btn" id="btn-isl-3" type="button">Isla 3</button>
+        <button class="hud-btn" id="btn-reset" type="button">Centrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="error-banner">
+    <div class="error-card">
+      <h2>Error de carga de módulos</h2>
+      <p id="error-text">
+        No se encontró <strong>libs/three.min.js</strong>. Subí Three.js r128 en esa ruta para iniciar el motor.
+      </p>
+    </div>
+  </div>
+
+  <!-- Orden estricto de carga -->
+  <script src="libs/three.min.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/procedural-textures.js"></script>
+  <script src="js/shaders.js"></script>
+  <script src="js/island-builder.js"></script>
+  <script src="js/camera-input.js"></script>
+  <script src="js/ui-hud.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
